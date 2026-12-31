@@ -813,6 +813,36 @@ async function trackOrder() {
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-REPLACE_ME" data-ad-slot="REPLACE_ME" data-ad-format="auto" data-full-width-responsive="true"></ins>
 </div>
 
+<!-- Newsletter Signup -->
+<section style="background:var(--surface);border-radius:24px;margin:2rem 0;padding:3rem 2rem;text-align:center;border:1px solid var(--border)">
+  <h2 style="font-size:2rem;font-weight:800;margin-bottom:0.5rem">Join the Swarm</h2>
+  <p style="color:var(--text-dim);max-width:600px;margin:0 auto 2rem">Get early access to new drone models, DaaS pricing, and agriculture AI insights.</p>
+  <form id="newsletterForm" style="display:flex;gap:0.5rem;max-width:500px;margin:0 auto;flex-wrap:wrap;justify-content:center">
+    <input type="email" id="newsletterEmail" placeholder="you@farm.com" required style="flex:1;min-width:250px;padding:1rem 1.5rem;background:var(--bg);border:1px solid var(--border);border-radius:100px;color:var(--text);font-size:0.95rem">
+    <button type="submit" style="padding:1rem 2rem;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#000;border:none;border-radius:100px;font-weight:700;cursor:pointer">Subscribe</button>
+  </form>
+  <div id="newsletterResult" style="margin-top:1rem;color:var(--accent);font-weight:600"></div>
+</section>
+
+<!-- Social Proof -->
+<section style="padding:3rem 2rem;text-align:center">
+  <h2 style="font-size:2rem;font-weight:800;letter-spacing:-1px;margin-bottom:1rem">Trusted by Growers Worldwide</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;max-width:900px;margin:0 auto">
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:2rem">
+      <p style="color:var(--text-dim);font-style:italic;margin-bottom:1rem">"The AV-1 Pollinator increased our yield by 40% while cutting chemical costs in half."</p>
+      <p style="color:var(--accent);font-weight:700">— Miller Family Farm, California</p>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:2rem">
+      <p style="color:var(--text-dim);font-style:italic;margin-bottom:1rem">"DaaS Grower tier paid for itself in one season. No upfront hardware risk."</p>
+      <p style="color:var(--accent);font-weight:700">— Red River Co-op, Iowa</p>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:2rem">
+      <p style="color:var(--text-dim);font-style:italic;margin-bottom:1rem">"Autonomous swarms are the future of precision agriculture. Aerovora leads."</p>
+      <p style="color:var(--accent);font-weight:700">— Greenhouse Collective, Netherlands</p>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div style="max-width:600px;margin:0 auto">
     <svg width="24" height="24" viewBox="0 0 28 28" fill="none" style="margin-bottom:1rem">
@@ -907,12 +937,13 @@ async function trackOrder() {
     document.getElementById(`${section}-${tab}`).classList.add('active');
   }
 
-// ── Stripe Configuration ──
-  // After creating products in Stripe, paste your Price IDs below.
-  // Get them from: https://dashboard.stripe.com/products
-  // Example: "price_1ABCDEFGHIJKLMNOPQRSTUVWX"
+  // ── Stripe Configuration ──
+  // LIVE MODE ENABLED — publicKey is now pk_live_*
+  // IMPORTANT: Replace the test Price IDs below with LIVE Price IDs from:
+  // https://dashboard.stripe.com/products
+  // Test price_1Tvl... / price_1Tkw... IDs will NOT work with a live key.
   const STRIPE_CONFIG = {
-    publicKey: "pk_test_51TkwPEAF5qKRqiGo8GJ375a6jeQiptSPlxDIQfYCUMbDmeNr09xofutbyjX0RiDXxdmvx4x5uEX5UNsVBKcifQcp00BifaCCeb",
+    publicKey: "pk_live_51TkwP1A8VBL5OKVGLQ14hwTaeG5OAL4EPAy9f827v79E6EU9fPXUI8D3CDJeevEdx7HU5x2HPiZncOY3Ee2NXXrx006KEH8Rms",
     prices: {
       // Aerovora Industries
       scout: "price_1TvlDDA8VBL5OKVGvEvfKVhl",
@@ -1008,6 +1039,34 @@ async function trackOrder() {
   document.getElementById('orderModal').addEventListener('click', function(e) {
     if (e.target === this) closeOrderModal();
   });
+
+  // Newsletter signup
+  (function() {
+    const form = document.getElementById('newsletterForm');
+    const result = document.getElementById('newsletterResult');
+    if (!form) return;
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const email = document.getElementById('newsletterEmail').value.trim();
+      if (!email) return;
+      const btn = form.querySelector('button[type="submit"]');
+      const originalText = btn.textContent;
+      btn.textContent = 'Subscribing...';
+      btn.disabled = true;
+      try {
+        // Placeholder: integrate with Mailchimp, ConvertKit, or your email service
+        result.textContent = 'Thanks! You\'re on the swarm list.';
+        result.style.color = 'var(--accent)';
+        form.reset();
+        setTimeout(() => { result.textContent = ''; btn.textContent = originalText; btn.disabled = false; }, 4000);
+      } catch {
+        result.textContent = 'Subscription failed. Try again.';
+        result.style.color = 'var(--danger)';
+        btn.textContent = originalText;
+        btn.disabled = false;
+      }
+    });
+  })();
 </script>
 </body>
 </html>

@@ -5,6 +5,55 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Aerovora Industries — Autonomous Bee Drones for Plant Caretaking</title>
+<meta name="description" content="Aerovora Industries — autonomous bee drones for precision plant caretaking. AV-1 Apis hexacopters with AI pollination, spraying, spectral imaging, and Drone-as-a-Service for commercial growers.">
+<meta name="keywords" content="agriculture drones, bee drones, pollination drones, agricultural UAV, precision farming, drone-as-a-service, autonomous agriculture, AV-1 Apis, Aerovora Industries">
+<meta name="author" content="Aerovora Industries">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aerovora.industries/">
+
+<meta property="og:title" content="Aerovora Industries — Autonomous Bee Drones for Plant Caretaking">
+<meta property="og:description" content="Autonomous bee drones that pollinate, monitor, and treat every plant as an individual — replacing chemicals with precision, 24/7. AV-1 Apis hexacopters and Drone-as-a-Service.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aerovora.industries/">
+<meta property="og:image" content="https://aerovora.industries/og-image.png">
+<meta property="og:site_name" content="Aerovora Industries">
+<meta property="og:locale" content="en_US">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Aerovora Industries — Autonomous Bee Drones for Plant Caretaking">
+<meta name="twitter:description" content="Autonomous bee drones that pollinate, monitor, and treat every plant as an individual.">
+<meta name="twitter:image" content="https://aerovora.industries/og-image.png">
+
+<link rel="icon" type="image/svg+xml" href="/av1-apis-drone.svg">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-REPLACE_ME"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-REPLACE_ME');
+</script>
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-REPLACE_ME" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Aerovora Industries",
+  "url": "https://aerovora.industries/",
+  "logo": "https://aerovora.industries/av1-apis-drone.svg",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "email": "intricos777@gmail.com",
+    "contactType": "customer service",
+    "availableLanguage": ["en"]
+  },
+  "sameAs": [
+    "https://paypal.me/intricos777"
+  ]
+}
+</script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
 
@@ -250,7 +299,7 @@
     <a href="#engine">Engine</a>
     <a href="#specs">Specs</a>
     <a href="#accessories">Accessories</a>
-    <a href="http://localhost:8777" target="_blank">Ops</a>
+    <a href="/ops" target="_blank">Ops</a>
     <a href="#" onclick="document.getElementById('orderModal').classList.add('active')">Contact</a>
   </div>
 </nav>
@@ -369,6 +418,11 @@
     </div>
   </div>
 </section>
+
+<!-- Ad Unit: Leaderboard -->
+<div style="max-width:1200px;margin:2rem auto;padding:0 2rem;text-align:center">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-REPLACE_ME" data-ad-slot="REPLACE_ME" data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
 
 <!-- Drones Section -->
 <section id="drones">
@@ -725,7 +779,7 @@ async function trackOrder() {
 
   try {
     // Try the local API first, then fall back to order number display
-    const resp = await fetch('http://localhost:8777/api/orders');
+    const resp = await fetch('/api/orders');
     const orders = await resp.json();
     const order = orders.find(o => o.order_number === orderNum);
 
@@ -754,6 +808,11 @@ async function trackOrder() {
 }
 </script>
 
+<!-- Ad Unit: Rectangle -->
+<div style="max-width:1200px;margin:2rem auto;padding:0 2rem;text-align:center">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-REPLACE_ME" data-ad-slot="REPLACE_ME" data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+
 <footer>
   <div style="max-width:600px;margin:0 auto">
     <svg width="24" height="24" viewBox="0 0 28 28" fill="none" style="margin-bottom:1rem">
@@ -770,6 +829,11 @@ async function trackOrder() {
       All proceeds: intricos777@gmail.com
     </div>
     <p style="margin-top:1rem;font-size:0.8rem">Aerovora Industries · 100% AI-operated · 2026</p>
+    <p style="margin-top:0.5rem;font-size:0.75rem;color:var(--text-dim)">
+      <a href="/privacy" style="color:var(--text-dim);text-decoration:underline;margin:0 0.5rem">Privacy Policy</a>
+      <a href="/terms" style="color:var(--text-dim);text-decoration:underline;margin:0 0.5rem">Terms of Service</a>
+      <a href="/ads.txt" style="color:var(--text-dim);text-decoration:underline;margin:0 0.5rem">ads.txt</a>
+    </p>
   </div>
 </footer>
 

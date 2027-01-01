@@ -1,4 +1,7 @@
 <!-- Watermark: Living_Sin (intricos777-dot) + AI agents (Hermes, Lia, opencode) - collaborative work -->
+
+> **Honest status (2027-01-01):** Aerovora is a pre-revenue concept in design/software stage. It is **not incorporated or registered, has no EIN, no prototype hardware, and $0 revenue**, and is **not shipping or selling drones or services**. Product names, prices, and ordering/payment language below are aspirational planning material, not a live offer.
+
 # Storefront
 
 Aerovora Industries product website with real-time ordering.
